@@ -62,33 +62,28 @@ const observerOptions = {
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            entry.target.classList.add('visible');
         }
     });
 }, observerOptions);
 
-// Adicionar animação aos cards de serviço
-document.querySelectorAll('.service-card').forEach((card, index) => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(20px)';
-    card.style.transition = `all 0.6s ease ${index * 0.1}s`;
-    observer.observe(card);
-});
-
-// Adicionar animação à seção sobre
-document.querySelectorAll('.about-text, .about-image').forEach((element, index) => {
-    element.style.opacity = '0';
-    element.style.transform = 'translateY(20px)';
-    element.style.transition = `all 0.6s ease ${index * 0.2}s`;
+// Adicionar animação aos elementos com classe fade-in
+document.querySelectorAll('.fade-in').forEach((element) => {
     observer.observe(element);
 });
 
-// Adicionar animação à seção de contato
-document.querySelectorAll('.contact-info, .contact-form').forEach((element, index) => {
-    element.style.opacity = '0';
-    element.style.transform = 'translateY(20px)';
-    element.style.transition = `all 0.6s ease ${index * 0.2}s`;
+// Adicionar animação aos elementos com classe slide-in-left
+document.querySelectorAll('.slide-in-left').forEach((element) => {
+    observer.observe(element);
+});
+
+// Adicionar animação aos elementos com classe slide-in-right
+document.querySelectorAll('.slide-in-right').forEach((element) => {
+    observer.observe(element);
+});
+
+// Adicionar animação aos elementos com classe scale-in
+document.querySelectorAll('.scale-in').forEach((element) => {
     observer.observe(element);
 });
 
@@ -105,10 +100,11 @@ if (contactForm) {
         const submitButton = contactForm.querySelector('.submit-button');
         const originalText = submitButton.textContent;
         
-        submitButton.textContent = 'Enviando...';
+        submitButton.classList.add('loading');
         submitButton.disabled = true;
         
         setTimeout(() => {
+            submitButton.classList.remove('loading');
             submitButton.textContent = 'Mensagem Enviada!';
             submitButton.style.backgroundColor = '#000000';
             
