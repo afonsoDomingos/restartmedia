@@ -87,8 +87,8 @@ document.querySelectorAll('.scale-in').forEach((element) => {
     observer.observe(element);
 });
 
-// Adicionar animação aos itens de valores
-document.querySelectorAll('.value-item').forEach((element) => {
+// Adicionar animação aos itens de valores com classe fade-in
+document.querySelectorAll('.value-item.fade-in').forEach((element) => {
     observer.observe(element);
 });
 

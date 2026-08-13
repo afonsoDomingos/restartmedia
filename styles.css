@@ -811,6 +811,18 @@ header {
     font-size: 1rem;
     color: var(--dark-gray);
     font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.value-item:hover {
+    transform: translateX(5px);
+    color: var(--primary-color);
+}
+
+.value-item:hover .value-icon {
+    transform: scale(1.2);
+    background-color: var(--black);
 }
 
 .value-icon {
@@ -825,6 +837,7 @@ header {
     font-size: 0.8rem;
     font-weight: 700;
     flex-shrink: 0;
+    transition: all 0.3s ease;
 }
 
 /* Responsive Mission, Vision and Values */
@@ -896,13 +909,13 @@ header {
 }
 
 /* Value items animation */
-.value-item {
+.value-item.fade-in {
     opacity: 0;
     transform: translateX(-20px);
     transition: all 0.5s ease;
 }
 
-.value-item.visible {
+.value-item.fade-in.visible {
     opacity: 1;
     transform: translateX(0);
 }
