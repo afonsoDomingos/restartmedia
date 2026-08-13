@@ -87,6 +87,85 @@ document.querySelectorAll('.scale-in').forEach((element) => {
     observer.observe(element);
 });
 
+// Banner Carousel Functionality
+const carouselTrack = document.querySelector('.carousel-track');
+const carouselSlides = document.querySelectorAll('.carousel-slide');
+const prevBtn = document.querySelector('.carousel-btn.prev');
+const nextBtn = document.querySelector('.carousel-btn.next');
+const indicators = document.querySelectorAll('.indicator');
+
+let currentSlide = 0;
+let autoSlideInterval;
+
+function updateCarousel() {
+    carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    carouselSlides.forEach((slide, index) => {
+        slide.classList.remove('active');
+        if (index === currentSlide) {
+            slide.classList.add('active');
+        }
+    });
+    
+    indicators.forEach((indicator, index) => {
+        indicator.classList.remove('active');
+        if (index === currentSlide) {
+            indicator.classList.add('active');
+        }
+    });
+}
+
+function nextSlide() {
+    currentSlide = (currentSlide + 1) % carouselSlides.length;
+    updateCarousel();
+}
+
+function prevSlide() {
+    currentSlide = (currentSlide - 1 + carouselSlides.length) % carouselSlides.length;
+    updateCarousel();
+}
+
+function startAutoSlide() {
+    autoSlideInterval = setInterval(nextSlide, 5000);
+}
+
+function stopAutoSlide() {
+    clearInterval(autoSlideInterval);
+}
+
+if (carouselTrack && carouselSlides.length > 0) {
+    prevBtn.addEventListener('click', () => {
+        prevSlide();
+        stopAutoSlide();
+        startAutoSlide();
+    });
+    
+    nextBtn.addEventListener('click', () => {
+        nextSlide();
+        stopAutoSlide();
+        startAutoSlide();
+    });
+    
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+            currentSlide = index;
+            updateCarousel();
+            stopAutoSlide();
+            startAutoSlide();
+        });
+    });
+    
+    // Start auto-slide
+    startAutoSlide();
+    
+    // Pause on hover
+    const carouselContainer = document.querySelector('.carousel-container');
+    if (carouselContainer) {
+        carouselContainer.addEventListener('mouseenter', stopAutoSlide);
+        carouselContainer.addEventListener('mouseleave', startAutoSlide);
+    }
+}
+
 // Formulário de contato
 const contactForm = document.querySelector('.contact-form');
 if (contactForm) {

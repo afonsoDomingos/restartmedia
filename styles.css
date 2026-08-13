@@ -155,6 +155,236 @@ header {
     margin-right: auto;
 }
 
+/* Banner Carousel */
+.banner-carousel {
+    background-color: var(--black);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-container {
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 400px;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.banner-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    background: linear-gradient(135deg, var(--black) 0%, var(--dark-gray) 100%);
+    color: var(--white);
+    z-index: 2;
+}
+
+.banner-content h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.banner-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--light-gray);
+}
+
+.banner-cta {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+.banner-cta:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+}
+
+.banner-image {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 10;
+}
+
+.carousel-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid var(--white);
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.carousel-btn:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.carousel-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+.carousel-indicators {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background-color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+.indicator:hover {
+    background-color: var(--white);
+}
+
+/* Responsive Banner Carousel */
+@media (max-width: 768px) {
+    .carousel-container {
+        height: 300px;
+    }
+    
+    .carousel-slide {
+        flex-direction: column;
+    }
+    
+    .banner-content {
+        padding: 2rem 1.5rem;
+        flex: 1;
+        min-height: 150px;
+    }
+    
+    .banner-content h3 {
+        font-size: 1.8rem;
+    }
+    
+    .banner-content p {
+        font-size: 1rem;
+    }
+    
+    .banner-image {
+        flex: 1;
+        min-height: 150px;
+    }
+    
+    .carousel-controls {
+        bottom: 1rem;
+    }
+    
+    .carousel-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .carousel-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .indicator {
+        width: 10px;
+        height: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .carousel-container {
+        height: 250px;
+    }
+    
+    .banner-content h3 {
+        font-size: 1.5rem;
+    }
+    
+    .banner-content p {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .banner-cta {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .carousel-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
 .cta-button {
     display: inline-block;
     background-color: var(--primary-color);
@@ -238,13 +468,13 @@ header {
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 2rem;
 }
 
 .service-card {
     background-color: var(--white);
-    padding: 2rem;
+    padding: 0;
     border-radius: 12px;
     box-shadow: var(--shadow);
     transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -264,6 +494,7 @@ header {
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s ease;
+    z-index: 10;
 }
 
 .service-card:hover::before {
@@ -275,74 +506,49 @@ header {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
-.service-icon {
-    width: 80px;
-    height: 80px;
-    background-color: var(--primary-color);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 1.5rem;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+.service-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
     position: relative;
 }
 
-.service-icon::after {
-    content: '';
-    position: absolute;
+.service-image img {
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    border: 2px solid var(--primary-color);
-    opacity: 0;
-    transform: scale(1.2);
-    transition: all 0.4s ease;
+    object-fit: cover;
+    transition: transform 0.6s ease;
 }
 
-.service-card:hover .service-icon {
-    transform: scale(1.1) rotate(5deg);
-    background-color: var(--black);
-}
-
-.service-card:hover .service-icon::after {
-    opacity: 1;
-    transform: scale(1);
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
-        opacity: 0.5;
-    }
-    50% {
-        transform: scale(1.1);
-        opacity: 0.2;
-    }
-}
-
-.service-icon svg {
-    width: 40px;
-    height: 40px;
-    color: var(--white);
-    transition: transform 0.4s ease;
-}
-
-.service-card:hover .service-icon svg {
+.service-card:hover .service-image img {
     transform: scale(1.1);
 }
 
+.service-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+}
+
 .service-card h3 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 600;
     color: var(--black);
     margin-bottom: 1rem;
+    padding: 0 1.5rem;
+    margin-top: 1.5rem;
 }
 
 .service-card p {
     color: var(--medium-gray);
     line-height: 1.6;
+    padding: 0 1.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
 }
 
 /* About Section */
@@ -799,6 +1005,19 @@ footer {
     .services-grid {
         grid-template-columns: 1fr;
     }
+    
+    .service-image {
+        height: 180px;
+    }
+    
+    .service-card h3 {
+        font-size: 1.2rem;
+        margin-top: 1rem;
+    }
+    
+    .service-card p {
+        font-size: 0.85rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -821,6 +1040,18 @@ footer {
     .cta-button {
         padding: 0.8rem 2rem;
         font-size: 1rem;
+    }
+    
+    .service-image {
+        height: 150px;
+    }
+    
+    .service-card h3 {
+        font-size: 1.1rem;
+    }
+    
+    .service-card p {
+        font-size: 0.8rem;
     }
 }
 
