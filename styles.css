@@ -52,9 +52,10 @@ header {
 }
 
 .logo h1 {
-    font-size: 1.8rem;
-    font-weight: 700;
+    font-size: 2.5rem;
+    font-weight: 800;
     color: var(--black);
+    letter-spacing: -1px;
 }
 
 .logo span {
@@ -104,7 +105,23 @@ header {
     margin-top: 60px;
 }
 
-.hero-content h1 {
+.hero-logo {
+    margin-bottom: 2rem;
+}
+
+.hero-logo h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--black);
+    letter-spacing: -2px;
+    margin: 0;
+}
+
+.hero-logo span {
+    color: var(--primary-color);
+}
+
+.hero-content h2 {
     font-size: 3.5rem;
     font-weight: 700;
     color: var(--black);
@@ -490,6 +507,10 @@ footer {
         padding: 1rem;
     }
 
+    .logo h1 {
+        font-size: 1.8rem;
+    }
+
     .nav-links {
         position: fixed;
         left: -100%;
@@ -511,7 +532,11 @@ footer {
         display: flex;
     }
 
-    .hero-content h1 {
+    .hero-logo h1 {
+        font-size: 2.8rem;
+    }
+
+    .hero-content h2 {
         font-size: 2.5rem;
     }
 
@@ -539,7 +564,15 @@ footer {
 }
 
 @media (max-width: 480px) {
-    .hero-content h1 {
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero-logo h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content h2 {
         font-size: 2rem;
     }
 
