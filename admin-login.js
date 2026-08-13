@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const usernameInput = document.getElementById('username');
     const passwordInput = document.getElementById('password');
     const loginButton = document.querySelector('.login-button');
+    const togglePasswordBtn = document.getElementById('togglePassword');
     
     // Credenciais de demonstração (em produção, usar autenticação real)
     const DEMO_CREDENTIALS = {
@@ -19,6 +20,15 @@ document.addEventListener('DOMContentLoaded', function() {
         if (isLoggedIn === 'true') {
             window.location.href = 'admin-dashboard.html';
         }
+    }
+    
+    // Toggle password visibility
+    if (togglePasswordBtn) {
+        togglePasswordBtn.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            this.classList.toggle('show-password');
+        });
     }
     
     loginForm.addEventListener('submit', function(e) {
@@ -90,11 +100,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (isLoading) {
             loginButton.classList.add('loading');
             loginButton.disabled = true;
-            loginButton.textContent = 'Entrando...';
         } else {
             loginButton.classList.remove('loading');
             loginButton.disabled = false;
-            loginButton.textContent = 'Entrar';
         }
     }
     
@@ -104,7 +112,10 @@ document.addEventListener('DOMContentLoaded', function() {
         sessionStorage.setItem('adminUsername', usernameInput.value);
         
         // Mostrar mensagem de sucesso
-        loginButton.textContent = 'Login realizado!';
+        const buttonText = loginButton.querySelector('.button-text');
+        if (buttonText) {
+            buttonText.textContent = 'Login realizado!';
+        }
         loginButton.style.backgroundColor = '#000000';
         
         setTimeout(() => {
