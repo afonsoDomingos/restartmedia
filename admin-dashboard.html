@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - RestartMedia</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-dashboard">
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Restart<span>Media</span></h2>
+                <p>Painel Admin</p>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" class="nav-link active" data-section="dashboard">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-section="services">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                            Serviços
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-section="messages">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            Mensagens
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-section="settings">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                            Configurações
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    Sair
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="adminUsername">Admin</span>
+                        <div class="user-avatar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                    <a href="index.html" class="view-site-button" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                        Ver Site
+                    </a>
+                </div>
+            </header>
+            
+            <!-- Content Sections -->
+            <div class="content-sections">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>1,234</h3>
+                                <p>Visitantes</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>56</h3>
+                                <p>Mensagens</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                    <path d="M2 17l10 5 10-5"></path>
+                                    <path d="M2 12l10 5 10-5"></path>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>8</h3>
+                                <p>Serviços</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>24h</h3>
+                                <p>Última Atualização</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activity">
+                        <h2>Atividade Recente</h2>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Nova mensagem recebida</h4>
+                                    <p>João Silva entrou em contato através do formulário</p>
+                                    <span class="activity-time">Há 2 horas</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Serviço atualizado</h4>
+                                    <p>O serviço "Marketing Digital" foi atualizado</p>
+                                    <span class="activity-time">Há 5 horas</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <h4>Novo visitante registrado</h4>
+                                    <p>Maria Santos visitou o site</p>
+                                    <span class="activity-time">Há 8 horas</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Services Section -->
+                <section id="services-section" class="section">
+                    <div class="section-header">
+                        <h2>Gerenciar Serviços</h2>
+                        <button class="add-button" id="addServiceBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Adicionar Serviço
+                        </button>
+                    </div>
+                    
+                    <div class="services-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Descrição</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="servicesTableBody">
+                                <tr>
+                                    <td>01 — Marketing, Publicidade e Comunicação</td>
+                                    <td>Estratégias que conectam marcas a pessoas. Marketing Estratégico, Campanhas Publicitárias, Gestão de Marcas, Comunicação Institucional, Relações Públicas, Consultoria em Marketing e Comunicação.</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                    <td>
+                                        <button class="action-button edit" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="action-button delete" title="Excluir">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>02 — Conteúdos e Audiovisual</td>
+                                    <td>Conteúdos que contam histórias e geram impacto. Produção de Conteúdos Digitais e Audiovisuais, Fotografia Profissional, Produção de Vídeos Institucionais e Publicitários, Edição, Montagem e Pós-produção, Cobertura e Transmissão de Eventos (Live Streaming).</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                    <td>
+                                        <button class="action-button edit" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="action-button delete" title="Excluir">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>03 — Redes Sociais e Serviços Digitais</td>
+                                    <td>Soluções digitais para fortalecer sua presença online. Gestão de Redes Sociais, Criação de Conteúdos para Redes Sociais, Desenvolvimento e Gestão de Websites, Plataformas e Soluções Digitais, Presença Digital e Comunicação Online.</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                    <td>
+                                        <button class="action-button edit" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="action-button delete" title="Excluir">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>04 — Design e Comunicação Visual</td>
+                                    <td>Design que comunica, identidade que marca. Criação de Identidade Visual, Design Gráfico, Branding, Logotipos e Marcas, Materiais de Comunicação, Sinalética e Comunicação Visual.</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                    <td>
+                                        <button class="action-button edit" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="action-button delete" title="Excluir">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>05 — Gráfica e Serigrafia</td>
+                                    <td>Impressão e personalização com qualidade profissional. Impressão Gráfica e Digital, Serigrafia e Estampagem, Produção de Brindes, Materiais Promocionais, Publicidade Exterior, Acabamentos Gráficos.</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                    <td>
+                                        <button class="action-button edit" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="action-button delete" title="Excluir">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>06 — Eventos e Activação de Marcas</td>
+                                    <td>Transformamos ideias em experiências memoráveis. Organização de Eventos, Produção e Promoção, Cobertura de Eventos, Lançamentos e Conferências, Campanhas e Activação de Marcas.</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                    <td>
+                                        <button class="action-button edit" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="action-button delete" title="Excluir">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>07 — Equipamentos Audiovisuais</td>
+                                    <td>Equipamentos e soluções para produzir com excelência. Importação e Exportação, Comercialização de Equipamentos e Acessórios, Aluguer de Equipamentos Audiovisuais, Assistência Técnica, Equipamentos de Vídeo, Áudio, Iluminação e Transmissão, Soluções para Produção de Conteúdos.</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                    <td>
+                                        <button class="action-button edit" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="action-button delete" title="Excluir">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>08 — Formação e Consultoria</td>
+                                    <td>Capacitação e conhecimento para impulsionar resultados. Consultoria em Marketing, Comunicação e Estratégia Digital, Formação e Capacitação, Workshops e Seminários, Treinamentos Personalizados.</td>
+                                    <td><span class="status active">Ativo</span></td>
+                                    <td>
+                                        <button class="action-button edit" title="Editar">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                            </svg>
+                                        </button>
+                                        <button class="action-button delete" title="Excluir">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3 6 5 6 21 6"></polyline>
+                                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            </svg>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Messages Section -->
+                <section id="messages-section" class="section">
+                    <div class="section-header">
+                        <h2>Mensagens Recebidas</h2>
+                        <div class="filter-buttons">
+                            <button class="filter-button active">Todas</button>
+                            <button class="filter-button">Não Lidas</button>
+                            <button class="filter-button">Respondidas</button>
+                        </div>
+                    </div>
+                    
+                    <div class="messages-list">
+                        <div class="message-card">
+                            <div class="message-header">
+                                <div class="message-sender">
+                                    <h4>João Silva</h4>
+                                    <span class="message-email">joao.silva@email.com</span>
+                                </div>
+                                <div class="message-meta">
+                                    <span class="message-date">Há 2 horas</span>
+                                    <span class="message-status unread">Não lida</span>
+                                </div>
+                            </div>
+                            <div class="message-content">
+                                <p>Olá, gostaria de saber mais sobre os serviços de gestão de redes sociais. Vocês trabalham com Instagram e LinkedIn?</p>
+                            </div>
+                            <div class="message-actions">
+                                <button class="action-button reply">Responder</button>
+                                <button class="action-button mark-read">Marcar como lida</button>
+                                <button class="action-button delete">Excluir</button>
+                            </div>
+                        </div>
+                        
+                        <div class="message-card">
+                            <div class="message-header">
+                                <div class="message-sender">
+                                    <h4>Maria Santos</h4>
+                                    <span class="message-email">maria.santos@email.com</span>
+                                </div>
+                                <div class="message-meta">
+                                    <span class="message-date">Há 5 horas</span>
+                                    <span class="message-status read">Lida</span>
+                                </div>
+                            </div>
+                            <div class="message-content">
+                                <p>Parabéns pelo trabalho! Gostaria de solicitar um orçamento para cobertura de evento corporativo.</p>
+                            </div>
+                            <div class="message-actions">
+                                <button class="action-button reply">Responder</button>
+                                <button class="action-button mark-read">Marcar como não lida</button>
+                                <button class="action-button delete">Excluir</button>
+                            </div>
+                        </div>
+                        
+                        <div class="message-card">
+                            <div class="message-header">
+                                <div class="message-sender">
+                                    <h4>Pedro Costa</h4>
+                                    <span class="message-email">pedro.costa@email.com</span>
+                                </div>
+                                <div class="message-meta">
+                                    <span class="message-date">Há 1 dia</span>
+                                    <span class="message-status read">Lida</span>
+                                </div>
+                            </div>
+                            <div class="message-content">
+                                <p>Vi o site de vocês e estou interessado nos serviços de marketing digital. Podemos agendar uma reunião?</p>
+                            </div>
+                            <div class="message-actions">
+                                <button class="action-button reply">Responder</button>
+                                <button class="action-button mark-read">Marcar como não lida</button>
+                                <button class="action-button delete">Excluir</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Settings Section -->
+                <section id="settings-section" class="section">
+                    <div class="section-header">
+                        <h2>Configurações</h2>
+                    </div>
+                    
+                    <div class="settings-content">
+                        <div class="setting-group">
+                            <h3>Informações da Empresa</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Nome da Empresa</label>
+                                    <input type="text" value="RestartMedia" placeholder="Nome da empresa">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email de Contato</label>
+                                    <input type="email" value="contato@restartmedia.ao" placeholder="Email">
+                                </div>
+                                <div class="form-group">
+                                    <label>Telefone</label>
+                                    <input type="text" value="+244 9XX XXX XXX" placeholder="Telefone">
+                                </div>
+                                <div class="form-group">
+                                    <label>Localização</label>
+                                    <input type="text" value="Angola, Luanda" placeholder="Localização">
+                                </div>
+                                <button type="submit" class="save-button">Salvar Alterações</button>
+                            </form>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h3>Redes Sociais</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Facebook URL</label>
+                                    <input type="url" placeholder="https://facebook.com/...">
+                                </div>
+                                <div class="form-group">
+                                    <label>Instagram URL</label>
+                                    <input type="url" placeholder="https://instagram.com/...">
+                                </div>
+                                <div class="form-group">
+                                    <label>LinkedIn URL</label>
+                                    <input type="url" placeholder="https://linkedin.com/...">
+                                </div>
+                                <button type="submit" class="save-button">Salvar Alterações</button>
+                            </form>
+                        </div>
+                        
+                        <div class="setting-group">
+                            <h3>Segurança</h3>
+                            <form class="settings-form">
+                                <div class="form-group">
+                                    <label>Alterar Senha Atual</label>
+                                    <input type="password" placeholder="Senha atual">
+                                </div>
+                                <div class="form-group">
+                                    <label>Nova Senha</label>
+                                    <input type="password" placeholder="Nova senha">
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirmar Nova Senha</label>
+                                    <input type="password" placeholder="Confirmar senha">
+                                </div>
+                                <button type="submit" class="save-button">Alterar Senha</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modal para Adicionar/Editar Serviço -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Adicionar Serviço</h3>
+                <button class="modal-close" id="closeModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form class="modal-form" id="serviceForm">
+                <div class="form-group">
+                    <label>Nome do Serviço</label>
+                    <input type="text" id="serviceName" required placeholder="Nome do serviço">
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="serviceDescription" required placeholder="Descrição do serviço" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="serviceStatus">
+                        <option value="active">Ativo</option>
+                        <option value="inactive">Inativo</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="cancel-button" id="cancelModal">Cancelar</button>
+                    <button type="submit" class="save-button">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
