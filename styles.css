@@ -718,6 +718,304 @@ header {
     color: var(--medium-gray);
 }
 
+/* Mission, Vision and Values Section */
+.mission-vision {
+    padding: 5rem 0;
+    background-color: var(--off-white);
+}
+
+.mvv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.mvv-card {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.mvv-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-color), var(--black));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.mvv-card:hover::before {
+    transform: scaleX(1);
+}
+
+.mvv-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+.mvv-icon {
+    width: 70px;
+    height: 70px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mvv-card:hover .mvv-icon {
+    transform: scale(1.1) rotate(5deg);
+    background-color: var(--black);
+}
+
+.mvv-icon svg {
+    width: 35px;
+    height: 35px;
+    color: var(--white);
+}
+
+.mvv-card h3 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 1rem;
+}
+
+.mvv-card p {
+    color: var(--medium-gray);
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.values-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.value-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    color: var(--dark-gray);
+    font-weight: 500;
+}
+
+.value-icon {
+    width: 24px;
+    height: 24px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Responsive Mission, Vision and Values */
+@media (max-width: 768px) {
+    .mvv-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mvv-card {
+        padding: 2rem;
+    }
+    
+    .mvv-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .mvv-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .mvv-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .mvv-card p {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .mvv-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .mvv-card {
+        padding: 1.5rem;
+    }
+    
+    .mvv-icon {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .mvv-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .mvv-card h3 {
+        font-size: 1.3rem;
+    }
+    
+    .mvv-card p {
+        font-size: 0.9rem;
+    }
+    
+    .value-item {
+        font-size: 0.9rem;
+    }
+    
+    .value-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 0.7rem;
+    }
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.about-logo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 2rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.about-logo-icon {
+    width: 80px;
+    height: 80px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.about-logo-icon svg {
+    width: 45px;
+    height: 45px;
+    color: var(--white);
+}
+
+.about-logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.about-logo-text h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--black);
+    margin: 0;
+    line-height: 1;
+    letter-spacing: -1px;
+}
+
+.about-logo-text span {
+    color: var(--primary-color);
+}
+
+.about-logo-text p {
+    font-size: 0.9rem;
+    color: var(--medium-gray);
+    margin: 0;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.about-text h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 1.5rem;
+}
+
+.about-text p {
+    color: var(--medium-gray);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat h3 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat p {
+    color: var(--medium-gray);
+    font-size: 0.9rem;
+}
+
+.about-image {
+    display: flex;
+    justify-content: center;
+}
+
+.placeholder-image {
+    width: 100%;
+    max-width: 400px;
+    height: 400px;
+    background-color: var(--light-gray);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.placeholder-image svg {
+    width: 100px;
+    height: 100px;
+    color: var(--medium-gray);
+}
+
 /* Contact Section */
 .contact {
     padding: 5rem 0;
