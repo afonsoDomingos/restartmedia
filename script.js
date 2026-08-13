@@ -87,6 +87,11 @@ document.querySelectorAll('.scale-in').forEach((element) => {
     observer.observe(element);
 });
 
+// Adicionar animação aos itens de valores
+document.querySelectorAll('.value-item').forEach((element) => {
+    observer.observe(element);
+});
+
 // Banner Carousel Functionality
 const carouselTrack = document.querySelector('.carousel-track');
 const carouselSlides = document.querySelectorAll('.carousel-slide');
